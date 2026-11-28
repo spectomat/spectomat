@@ -8,7 +8,7 @@ Thank you for taking an interest. Spectomat is a Claude Code plugin, not an appl
 | --- | --- |
 | [`plugin/`](plugin/) | The plugin itself — the only folder that ships, and the folder submitted to the plugin directory. Markdown, text, JSON and images only. |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | This repository as a one-plugin marketplace, source `./plugin`. |
-| [`scripts/verify_all.sh`](scripts/verify_all.sh), [`.github/`](.github/), [`docs/`](docs/), [`assets/`](assets/) | Dev tooling, CI, design decisions and the logo sources — never shipped. |
+| [`scripts/verify_all.sh`](scripts/verify_all.sh), [`assets/`](assets/), [`CLAUDE.md`](CLAUDE.md) | Dev tooling, the logo and the agent ledger — never shipped. |
 
 ## Before you start
 
@@ -20,13 +20,10 @@ Read these in order. They are short, and they carry the vocabulary the rest of t
 | [`plugin/docs/guide.md`](plugin/docs/guide.md) | The user guide, printed together with the glossary by `/spectomat:help`. |
 | [`plugin/references/contract.md`](plugin/references/contract.md) | The normative design: the rules binding every phase, the floor, the phases and the ledger. |
 | [`plugin/commands/run.md`](plugin/commands/run.md) | The loop: setup, the pick, the dispatch, the progress check. |
-| [`docs/decisions.md`](docs/decisions.md) | The design decisions already taken and rejected. |
-
-Check the design decisions before proposing a change. They record what was rejected and why.
 
 ## The directory policy
 
-The plugin directory accepts, from an unverified publisher, only Markdown, text, JSON, YAML and images under `plugin/`: no hooks, no scripts, no inline shell in a command or skill, and no pre-approved tool in `allowed-tools` beyond `Read`, `Grep`, `Glob` and `LS`. Write a step that needs a shell as an instruction to Claude instead. `scripts/verify_all.sh` checks these rules (D39).
+The plugin directory accepts, from an unverified publisher, only Markdown, text, JSON, YAML and images under `plugin/`: no hooks, no scripts, no inline shell in a command or skill, and no pre-approved tool in `allowed-tools` beyond `Read`, `Grep`, `Glob` and `LS`. Write a step that needs a shell as an instruction to Claude instead. `scripts/verify_all.sh` checks these rules.
 
 ## Verifying a change
 
@@ -76,13 +73,13 @@ These are enforced by review, not by a linter.
 - A rule that binds every phase belongs in `plugin/references/contract.md`'s Constitution and nowhere else. A brief's Rules list holds only what is true of that one phase. A rule that would read the same in two briefs is a contract rule: move it rather than repeating it.
 - A change to what a phase does belongs in its brief, not in the contract or the loop.
 - Use `${CLAUDE_PLUGIN_ROOT}` only as a path prefix, always followed by `/`.
-- `.claude/CLAUDE.md` is a transient ledger that only points at the docs: durable knowledge never lives there.
+- `CLAUDE.md` is a transient ledger that only points at the docs: durable knowledge never lives there.
 
 ## Commits and pull requests
 
 - Conventional commits: `feat:`, `fix:`, `refactor:`, `docs:`, `style:`, `test:`, `chore:`. A scope is welcome — `feat(flow): …`.
 - One concern per pull request.
-- Fill in the pull request template's checklists honestly. A failing check stated plainly is more useful than a green box.
+- State a failing check plainly in the pull request. It is more useful than a silent pass.
 
 ## Third-party material
 
