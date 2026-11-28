@@ -18,4 +18,4 @@ An agentic ledger, transient by nature. Durable knowledge lives in the files bel
 
 Rules learned from the operator's edits, newest first. Once a rule settles, move it to its durable home above and delete it here.
 
-- (empty)
+- Adding a file outside `plugin/` → ask first; the repo holds only the plugin, `scripts/verify_all.sh`, the logo and the root docs → the operator deleted CI, GitHub templates, `docs/` (decisions included) and `data/` after 0.14 (2026-11-28).
