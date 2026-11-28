@@ -5,6 +5,7 @@
   "author": {
     "name": "spectomat"
   },
+  "repository": "https://github.com/spectomat/spectomat",
   "license": "MIT",
   "keywords": [
     "spec-driven",
