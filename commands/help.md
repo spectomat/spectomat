@@ -1,12 +1,12 @@
 ---
 description: "Show the Spectomat user guide"
-allowed-tools: []
+allowed-tools: ["Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/command-help.sh)"]
 ---
 
 # Spectomat help
 
 ```!
-"${CLAUDE_PLUGIN_ROOT}/scripts/command-help.sh"
+bash ${CLAUDE_PLUGIN_ROOT}/scripts/command-help.sh
 ```
 
 Report and STOP.

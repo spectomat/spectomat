@@ -4,7 +4,6 @@ description: The `REVIEW` phase of the Spectomat factory - reads one finished pl
 model: opus
 tools: [Read, Write, Edit, Bash, Glob, Grep]
 disallowedTools: [Agent]
-permissionMode: bypassPermissions
 color: yellow
 ---
 

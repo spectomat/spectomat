@@ -33,8 +33,8 @@ dirt() { git status --porcelain -- . ":(exclude)$MEMORY" 2>/dev/null; }
 # quoted at the call site, not expanded by the shell.
 count() { find "$1" -maxdepth 1 -name "${2:-*.md}" -type f 2>/dev/null | wc -l | tr -d ' '; }
 
-# Value of one key in the state file; empty when absent or unreadable.
-# Reading several keys at once is one jq call, not several - see read_state
+# Value of one field in the state file; empty when absent or unreadable.
+# Reading several fields at once is one jq call, not several - see read_state
 # in stop-hook.sh, which is on the path of every iteration.
 state_field() {
   jq -r --arg k "$1" '.[$k] // empty' "$STATE_FILE" 2>/dev/null || true
@@ -52,7 +52,7 @@ state_field() {
 # (slug). A RECOVER, a FINISH or a failed picker call (empty slug) records nothing.
 CURRENT_SET='if $p == "RECOVER" or $s == "" then . else .current = {phase: $p, slug: $s} end'
 
-# current_field KEY — `phase` or `slug` of the recorded verdict; empty when none is.
+# current_field FIELD — `phase` or `slug` of the recorded verdict; empty when none is.
 current_field() {
   jq -r --arg k "$1" '.current[$k] // empty' "$STATE_FILE" 2>/dev/null || true
 }
@@ -75,28 +75,28 @@ ask_picker() {
 }
 
 
-# Render a template, replacing every {{KEY}} with its value:
-#   render_template SRC DEST KEY=value ...
+# Render a template, replacing every {{NAME}} with its value:
+#   render_template SRC DEST NAME=value ...
 # Values are inserted literally. Bash 5.2 gave an unquoted & in a substitution
 # replacement the sed meaning "the text that matched", so ${body//.../$val} put
-# the {{KEY}} back for any value holding & - and escaping it instead leaves a
+# the {{NAME}} back for any value holding & - and escaping it instead leaves a
 # literal backslash under bash 3.2, which never had that rule. Splitting the
 # body on the placeholder sidesteps the replacement rules altogether and reads
-# the same on every bash. Keys are applied in the order given, so a value
+# the same on every bash. Names are applied in the order given, so a value
 # holding {{X}} is still expanded by a later X= argument.
 render_template() {
-  local src="$1" dest="$2" kv key val body out head
+  local src="$1" dest="$2" kv name val body out head
   shift 2
   body=$(cat "$src"; printf X)   # X guards the trailing newlines $() would strip
   body="${body%X}"
   for kv in "$@"; do
-    key="${kv%%=*}"
+    name="${kv%%=*}"
     val="${kv#*=}"
     out=""
-    while [[ "$body" == *"{{$key}}"* ]]; do
-      head="${body%%\{\{$key\}\}*}"       # everything before the first match
+    while [[ "$body" == *"{{$name}}"* ]]; do
+      head="${body%%\{\{$name\}\}*}"       # everything before the first match
       out="$out$head$val"
-      body="${body#"$head"\{\{$key\}\}}"  # everything after it
+      body="${body#"$head"\{\{$name\}\}}"  # everything after it
     done
     body="$out$body"
   done

@@ -2,7 +2,7 @@
   "name": "spectomat",
   "metadata": {
     "description": "Spec-driven autonomous development for Claude Code",
-    "version": "0.5.2"
+    "version": "0.13.0"
   },
   "owner": {
     "name": "alex"

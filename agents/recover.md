@@ -4,7 +4,6 @@ description: The Spectomat janitor - restores a clean tree after an iteration di
 model: sonnet
 tools: [Read, Write, Edit, Bash, Glob, Grep]
 disallowedTools: [Agent]
-permissionMode: bypassPermissions
 color: red
 ---
 

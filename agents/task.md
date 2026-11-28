@@ -4,7 +4,6 @@ description: The task worker of the Spectomat factory - builds and gates one tas
 model: sonnet
 tools: [Read, Write, Edit, Bash, Glob, Grep]
 disallowedTools: [Agent]
-permissionMode: bypassPermissions
 color: cyan
 ---
 

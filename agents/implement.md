@@ -3,7 +3,6 @@ name: implement
 description: The `IMPLEMENT` phase of the Spectomat factory - takes the next ready task, dispatches one task agent to build it, verifies the evidence and closes the task. Dispatched by an armed flow's pointer, one fresh agent per iteration. Never use it by hand.
 model: haiku
 tools: [Read, Write, Edit, Bash, Glob, Grep, Agent]
-permissionMode: bypassPermissions
 color: green
 ---
 

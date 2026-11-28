@@ -4,7 +4,6 @@ description: The `ARCHIVE` phase of the Spectomat factory - invokes the archiver
 model: haiku
 tools: [Bash]
 disallowedTools: [Agent]
-permissionMode: bypassPermissions
 color: green
 ---
 
