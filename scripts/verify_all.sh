@@ -4,9 +4,8 @@
 #   scripts/verify_all.sh
 #
 #   manifests   claude plugin validate --strict, plugin and marketplace
-#   syntax      bash -n on the scripts, the tests and the gates template
-#   selftest    scripts/selftest.sh
-#   links       relative markdown links across every tracked *.md
+#   policy      plugin/ keeps to the directory policy for unverified publishers
+#   links       relative markdown links across every *.md
 #   whitespace  git diff --check against HEAD
 #
 # Prints one line per check, then the output of each failed one.
@@ -17,25 +16,38 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
 OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
+PLUGIN=plugin
 
 check_manifests() {
   local p1 p2 r1 r2
-  claude plugin validate .claude-plugin/plugin.json --strict & p1=$!
+  claude plugin validate "$PLUGIN/.claude-plugin/plugin.json" --strict & p1=$!
   claude plugin validate .claude-plugin/marketplace.json --strict & p2=$!
   wait "$p1"; r1=$?
   wait "$p2"; r2=$?
   [[ $r1 -eq 0 && $r2 -eq 0 ]]
 }
 
-check_syntax() {
+# The plugin directory accepts, from an unverified publisher, only Markdown,
+# text, JSON, YAML and images: no hooks, scripts, inline shell, or pre-approved
+# tool beyond Read, Grep, Glob and LS. Each rule below is one of its findings.
+check_policy() {
   local f rc=0
-  for f in scripts/*.sh tests/*.sh templates/gates.sh; do
-    bash -n "$f" || rc=1
-  done
+  while IFS= read -r f; do
+    case "$f" in
+      *.md|*.txt|*.json|*.yml|*.yaml|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|"$PLUGIN/LICENSE") ;;
+      *) printf '%s: file type not allowed\n' "$f"; rc=1 ;;
+    esac
+    [[ "$(head -c 2 "$f")" != '#!' ]] || { printf '%s: starts with #!\n' "$f"; rc=1; }
+  done < <(find "$PLUGIN" -type f ! -name .DS_Store)
+  find "$PLUGIN" \( -iname claude.md -o -iname claude.local.md -o -iname agents.md -o -name hooks.json -o -name .mcp.json \) \
+    | sed 's/$/: file not allowed/' | grep . && rc=1
+  grep -rnE '^```!|!`' "$PLUGIN" --include='*.md' | sed 's/$/  ← inline shell/' | grep . && rc=1
+  grep -rnE '^allowed-tools:' "$PLUGIN" --include='*.md' \
+    | grep -vE 'allowed-tools: \[((Read|Grep|Glob|LS)(, )?)*\]$' | sed 's/$/  ← only Read, Grep, Glob, LS/' | grep . && rc=1
+  grep -rnE '\$\{CLAUDE_PLUGIN_ROOT\}[^/]' "$PLUGIN" | sed 's/$/  ← a \/ must follow the variable/' | grep . && rc=1
+  grep -rnE '^(permissionMode|hooks|mcpServers):' "$PLUGIN/agents" | sed 's/$/  ← ignored on plugin agents/' | grep . && rc=1
   return $rc
 }
-
-check_selftest() { scripts/selftest.sh; }
 
 # A link is `](target)`; a target with a scheme or a bare #anchor is not ours.
 check_links() {
@@ -48,7 +60,7 @@ check_links() {
       [[ "$path" == /* ]] && path=".$path" || path="$dir/$path"
       [[ -e "$path" ]] || { printf '%s: broken link: %s\n' "$f" "$target"; rc=1; }
     done < <(grep -o '\]([^)]*)' "$f" | sed 's/^](//; s/)$//' | grep -Ev '^([a-zA-Z][a-zA-Z0-9+.-]*:|#)')
-  done < <(git ls-files '*.md')
+  done < <(git ls-files --cached --others --exclude-standard '*.md')
   return $rc
 }
 
@@ -57,8 +69,7 @@ check_whitespace() { git diff --check HEAD; }
 #        name        label                                         verdict when green
 CHECKS=(
   'manifests|claude plugin validate --strict, both manifests|both passed'
-  'syntax|bash -n on the scripts, tests and gates|syntax ok'
-  'selftest|scripts/selftest.sh|'
+  'policy|plugin/ keeps to the directory policy|compliant'
   'links|relative markdown links across all docs|none broken'
   'whitespace|git diff --check|clean'
 )
@@ -75,8 +86,6 @@ i=0
 for c in "${CHECKS[@]}"; do
   IFS='|' read -r name label green <<< "$c"
   wait "${PIDS[$i]}"; rc=$?; i=$((i + 1))
-  # The suite's own tally is its verdict, green or red.
-  [[ "$name" == selftest ]] && green=$(tail -1 "$OUT/$name")
   if [[ $rc -eq 0 ]]; then
     printf '✅ %s — %s\n' "$label" "$green"
   else

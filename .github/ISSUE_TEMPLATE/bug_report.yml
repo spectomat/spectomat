@@ -20,13 +20,9 @@ body:
       description: Which phase was running when it went wrong?
       options:
         - SPECIFY
-        - REVIEW-SPEC
         - PLAN
         - IMPLEMENT
-        - REVIEW
-        - ARCHIVE
-        - RECOVER
-        - Not a phase (install, command, hook)
+        - Not a phase (install, command, the loop)
         - Unknown
     validations:
       required: true
@@ -51,13 +47,13 @@ body:
     id: state
     attributes:
       label: Flow state
-      description: Output of `/spectomat:status`, and `.spectomat/state.json` if you still have it. Redact anything private.
-      render: json
+      description: Output of `/spectomat:status`, and the slug's `blocked.md` if it has one. Redact anything private.
+      render: markdown
   - type: textarea
     id: environment
     attributes:
       label: Environment
-      description: OS, bash version (`bash --version`), `jq --version`, Claude Code version.
+      description: OS, `git --version`, Claude Code version.
     validations:
       required: true
   - type: checkboxes
@@ -66,6 +62,4 @@ body:
       label: Checks
       options:
         - label: I restarted Claude Code after installing or updating the plugin.
-          required: true
-        - label: "`jq` is on my PATH."
           required: true

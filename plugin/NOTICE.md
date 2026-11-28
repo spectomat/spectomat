@@ -1,0 +1,3 @@
+Spectomat is MIT licensed (`LICENSE`). The parts below come from other projects under their own terms.
+
+Material condensed from [superpowers](https://github.com/obra/superpowers) 6.3.0 by Jesse Vincent, MIT License (`LICENSE-superpowers.txt`), is carried by these files. `agents/plan.md` contains a condensed `writing-plans`. `agents/task.md` and `references/gates.md` contain condensed `test-driven-development` and `systematic-debugging`. `agents/implement.md` contains a merge of `subagent-driven-development` and `executing-plans`. All of it is shortened and rewritten for an unattended flow: no questions to a human, no worktrees, plan and work paths under `.spectomat/`, and the text inlined into the file that uses it rather than kept as separate reference files.

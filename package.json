@@ -1,11 +1,11 @@
 {
   "name": "spectomat",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "description": "Spec-driven code development flow for Claude Code, installable as a git dependency",
   "license": "MIT",
   "repository": "github:spectomat/spectomat",
   "scripts": {
-    "gates": "bash scripts/selftest.sh"
+    "gates": "bash scripts/verify_all.sh"
   }
 }

@@ -2,7 +2,7 @@
   "name": "spectomat",
   "metadata": {
     "description": "Spec-driven autonomous development for Claude Code",
-    "version": "0.13.0"
+    "version": "0.14.0"
   },
   "owner": {
     "name": "alex"
@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "spectomat",
-      "source": "./",
-      "description": "Spec-driven code development flow: drafts to specs to plans to code, unattended"
+      "source": "./plugin",
+      "description": "Spec-driven code development flow: drafts to specs to plans to tested code, unattended"
     }
   ]
 }

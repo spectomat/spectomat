@@ -24,10 +24,9 @@ body:
     attributes:
       label: Area
       options:
-        - A phase brief (agents/)
-        - A command (commands/)
-        - A script (scripts/)
-        - A template (templates/)
+        - A phase brief (plugin/agents/)
+        - A command (plugin/commands/)
+        - A template (plugin/templates/)
         - Docs or references
         - The spec itself
         - Other

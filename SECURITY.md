@@ -19,8 +19,7 @@ Spectomat runs unattended agents with shell access inside your project. The inte
 - A phase agent writing, committing or checking out outside the project under flow — including into this plugin's own checkout.
 - Shell injection through a draft, a spec, a slug name, a task file or any other content the flow reads.
 - Path traversal out of `.spectomat/` through a slug or file name.
-- `scripts/gates.sh` compiling a gate command from repository content in a way that executes something unintended.
-- The Stop hook or a command script acting on a `state.json` it should have refused.
+- `/spectomat:run` compiling `.spectomat/gates.sh` from repository content in a way that executes something unintended.
 - Secrets written into `.spectomat/` files that are then committed.
 
 ## What is not in scope

@@ -1,15 +1,14 @@
 # Spectomat
 
-<img src="assets/logo.svg" alt="" width="88" align="right">
+<img src="assets/logo.png" alt="" width="88" align="right">
 
 [![CI](https://github.com/spectomat/spectomat/actions/workflows/ci.yml/badge.svg)](https://github.com/spectomat/spectomat/actions/workflows/ci.yml)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](https://docs.claude.com/en/docs/claude-code/plugins)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](plugin/LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](https://code.claude.com/docs/en/plugins)
 
 Spec-driven code development flow for Claude Code.
 
-You drop ideas into `.wishlist/` and call one `/spectomat:run` command,
-then an *unattended flow* turns each idea into a spec, each spec into a plan and tasks, and then executes all of them to produce well-tested, committed code.
+You drop ideas into `.wishlist/` and call one `/spectomat:run` command, then an *unattended flow* turns each idea into a spec, each spec into a plan and tasks, and then executes all of them to produce well-tested, committed code.
 
 ## Purpose
 
@@ -18,7 +17,7 @@ Turn ideas into tested code with minimal manual work.
 ## Goals
 
 - Automate the idea-to-code pipeline: wishlist drafts become specs, plans, tasks, committed and tested code unattended
-- Package and distribute it as an installable Claude Code plugin
+- Package and distribute it as an installable Claude Code plugin, Markdown only
 - Reach a reliable unattended flow with minimal manual intervention
 
 ## Workflow
@@ -30,42 +29,35 @@ claude plugin marketplace add spectomat/spectomat
 claude plugin install spectomat@spectomat
 ```
 
-> Requires `jq` and `git` on PATH.
+> Requires `git` on PATH. To run unattended, allow the flow's commands in your settings — see [Permissions](plugin/docs/guide.md#permissions).
 
 ### Usage
 
-just express your wish in a chat mentioning `spectomat` keyword:
+Express your wish in a chat mentioning the `spectomat` keyword:
 
 ```text
 use spectomat to do some marvelous things...
 ```
 
-to start working on the next wish picked from the `.wishlist` folder
-(if a unfinished flow exists - it will continue on it instead)
+Work the wishes waiting in `.wishlist/`, for at most 25 iterations; an unfinished flow continues where it stopped:
 
 ```text
-/spectomat:run 25 
+/spectomat:run 25
 ```
 
-the same with CLI a project with a draft on the floor.
+The same from the CLI, in a project with a draft on the floor:
 
 ```bash
-claude -p "/spectomat:run 25" --plugin-dir <this repo>
+claude -p "/spectomat:run 25"
 ```
 
-to disarm the current flow; the floor stays, `/spectomat:run` will resume from it
-
-```text
-/spectomat:cancel
-```
-
-to check the current flow status:
+Press `Esc` to stop a flow; `/spectomat:run` resumes it from the floor. Check the flow's status:
 
 ```text
 /spectomat:status
 ```
 
-to see the full [User guide](docs/guide.md).
+See the full [User guide](plugin/docs/guide.md):
 
 ```text
 /spectomat:help
@@ -81,12 +73,12 @@ claude plugin update spectomat@spectomat
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and [the design decisions](references/decisions.md), which record what was already rejected and why.
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and [the design decisions](docs/decisions.md), which record what was already rejected and why.
 
 This project ships a [Code of Conduct](CODE_OF_CONDUCT.md). Security reports go through a [private advisory](https://github.com/spectomat/spectomat/security/advisories/new), never a public issue — see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-MIT, see [`LICENSE`](LICENSE). Copyright © 2026 Alex Litskevich.
+MIT, see [`LICENSE`](plugin/LICENSE). Copyright © 2026 Alex Litskevich.
 
-Third-party material and its licences are listed in [`NOTICE.md`](NOTICE.md).
+Third-party material and its licences are listed in [`NOTICE.md`](plugin/NOTICE.md).
