@@ -46,8 +46,13 @@ It runs `scripts/verify_all.sh`: four checks in parallel, one line each, then th
 What the checks cannot cover is the live runtime. **Exercise a real flow in a scratch git repository, never in this checkout.** A phase agent is confined to the project under flow; one that reaches into this repository is a bug in the contract.
 
 ```bash
-claude -p --plugin-dir <this repo>/plugin "/spectomat:run 5"
+claude -p --plugin-dir <this repo>/plugin \
+  --allowedTools "Bash(git *)" "Bash(mkdir *)" "Bash(mv *)" "Bash(rm *)" "Bash(chmod *)" \
+  "Bash(date *)" "Bash(echo *)" "Bash(./.spectomat/gates.sh)" "Edit(**)" "Write" "Bash(npm *)" \
+  -- "/spectomat:run 5"
 ```
+
+A headless run approves nothing by itself: pass the guide's *Permissions* allow list, plus the scratch repo's test commands, or every phase blocks. A change to a brief, the contract or that allow list is not verified until such a run reaches `DONE` — static gates cannot see a permission gap or a brief that contradicts the contract.
 
 ## Testing the installed plugin
 
