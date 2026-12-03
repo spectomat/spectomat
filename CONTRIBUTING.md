@@ -8,7 +8,7 @@ Thank you for taking an interest. Spectomat is a Claude Code plugin, not an appl
 | --- | --- |
 | [`plugin/`](plugin/) | The plugin itself — the only folder that ships, and the folder submitted to the plugin directory. Markdown, text, JSON and images only. |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | This repository as a one-plugin marketplace, source `./plugin`. |
-| [`scripts/verify_all.sh`](scripts/verify_all.sh), [`assets/`](assets/), [`CLAUDE.md`](CLAUDE.md) | Dev tooling, the logo and the agent ledger — never shipped. |
+| [`scripts/verify_all.sh`](scripts/verify_all.sh), [`assets/`](assets/), [`.claude/CLAUDE.md`](.claude/CLAUDE.md) | Dev tooling, the logo and the agent ledger — never shipped. |
 
 ## Before you start
 
