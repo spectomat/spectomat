@@ -1,12 +1,3 @@
 {
-  "id": "spectomat",
-  "name": "Spectomat",
-  "description": "Spec-driven code development flow for Claude Code, installable as a git dependency",
-  "status": "hold",
-  "repoUrl": "https://github.com/spectomat/spectomat",
-  "prodUrl": "https://github.com/spectomat/spectomat",
-  "domain": "dev",
-  "symbol": "📐",
-  "type": "app",
-  "startDate": "2026-09-07"
+  "id": "spectomat"
 }
