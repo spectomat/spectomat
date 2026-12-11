@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for taking an interest. Spectomat is a Claude Code plugin, not an application: Markdown commands, agent briefs, a skill, templates and reference files. There are no scripts, no dependencies and no build.
+Thank you for taking an interest. Spectomat is a Claude Code plugin, not an application: Markdown skills, agent briefs, templates and reference files. There are no scripts, no dependencies and no build.
 
 ## Layout
 
@@ -19,11 +19,11 @@ Read these in order. They are short, and they carry the vocabulary the rest of t
 | [`plugin/references/glossary.md`](plugin/references/glossary.md) | The terms — flow, iteration, phase, task, floor, contract, slug. Use these words, not synonyms. |
 | [`plugin/docs/guide.md`](plugin/docs/guide.md) | The user guide, printed together with the glossary by `/spectomat:help`. |
 | [`plugin/references/contract.md`](plugin/references/contract.md) | The normative design: the rules binding every phase, the floor, the phases and the ledger. |
-| [`plugin/commands/run.md`](plugin/commands/run.md) | The loop: setup, the pick, the dispatch, the progress check. |
+| [`plugin/skills/run/SKILL.md`](plugin/skills/run/SKILL.md) | The loop: setup, the pick, the dispatch, the progress check. |
 
 ## The directory policy
 
-The plugin directory accepts, from an unverified publisher, only Markdown, text, JSON, YAML and images under `plugin/`: no hooks, no scripts, no inline shell in a command or skill, and no pre-approved tool in `allowed-tools` beyond `Read`, `Grep`, `Glob` and `LS`. Write a step that needs a shell as an instruction to Claude instead. `scripts/verify_all.sh` checks these rules.
+The plugin directory accepts, from an unverified publisher, only Markdown, text, JSON, YAML and images under `plugin/`: no hooks, no scripts, no inline shell in a skill, and no pre-approved tool in `allowed-tools` beyond `Read`, `Grep`, `Glob` and `LS`. Its word check also refuses, in any file under `plugin/`: shell commands in a ` ```bash ` block, package manager names, variables such as `${CLAUDE_PLUGIN_ROOT}` or `$ARGUMENTS`, settings-file names and web addresses. Write a step that needs a shell as a plain-words instruction to Claude; a skill finds the plugin root from its own base directory and reads its arguments as given. Install steps, permissions and links belong in the top-level README. `scripts/verify_all.sh` checks these rules.
 
 ## Verifying a change
 
@@ -54,7 +54,7 @@ claude -p --plugin-dir <this repo>/plugin \
   -- "/spectomat:run 5"
 ```
 
-A headless run approves nothing by itself: pass the guide's *Permissions* allow list, plus the scratch repo's source folders and test commands, or every phase blocks. A change to a brief, the contract or that allow list is not verified until such a run reaches `DONE` — static gates cannot see a permission gap or a brief that contradicts the contract.
+A headless run approves nothing by itself: pass the README's *Permissions* allow list, plus the scratch repo's source folders and test commands, or every phase blocks. A change to a brief, the contract or that allow list is not verified until such a run reaches `DONE` — static gates cannot see a permission gap or a brief that contradicts the contract.
 
 ## Testing the installed plugin
 
@@ -73,7 +73,7 @@ These are enforced by review, not by a linter.
 - Markdown paragraphs and list items are one line each, no hard wraps. Fenced blocks, tables and frontmatter are the only multi-line structures.
 - Plain English, B2 or above. Neutral tone, no rare words.
 - Prefer formal definitions over prose, and structured content — sections, lists, tables — over paragraphs.
-- Placeholders in templates are `{{...}}`, replaced literally by the step of `plugin/commands/run.md` that renders the template. A new placeholder needs a value there.
+- Placeholders in templates are `{{...}}`, replaced literally by the step of `plugin/skills/run/SKILL.md` that renders the template. A new placeholder needs a value there.
 - Phases are upper case (`SPECIFY`, `PLAN`, `IMPLEMENT`). Agent types and brief files are lower case (`spectomat:plan`, `plugin/agents/plan.md`).
 - A rule that binds every phase belongs in `plugin/references/contract.md`'s Constitution and nowhere else. A brief's Rules list holds only what is true of that one phase. A rule that would read the same in two briefs is a contract rule: move it rather than repeating it.
 - A change to what a phase does belongs in its brief, not in the contract or the loop.

@@ -44,8 +44,34 @@ check_policy() {
   grep -rnE '^```!|!`' "$PLUGIN" --include='*.md' | sed 's/$/  ← inline shell/' | grep . && rc=1
   grep -rnE '^allowed-tools:' "$PLUGIN" --include='*.md' \
     | grep -vE 'allowed-tools: \[((Read|Grep|Glob|LS)(, )?)*\]$' | sed 's/$/  ← only Read, Grep, Glob, LS/' | grep . && rc=1
-  grep -rnE '\$\{CLAUDE_PLUGIN_ROOT\}[^/]' "$PLUGIN" | sed 's/$/  ← a \/ must follow the variable/' | grep . && rc=1
   grep -rnE '^(permissionMode|hooks|mcpServers):' "$PLUGIN/agents" | sed 's/$/  ← ignored on plugin agents/' | grep . && rc=1
+  check_words || rc=1
+  return $rc
+}
+
+# The directory's word check refuses these in any plugin file but a licence;
+# a link field of plugin.json may hold a web address.
+# Each line: the pattern, then what it stands for.
+WORDS=(
+  '^ *```(bash|sh|shell|zsh|console)\b|shell block'
+  '\$(\{|\(|\?|[A-Z_]{2,})|variable'
+  '\b(npm|npx|pnpm|yarn|bun|bunx|pip|pipx|brew|apt-get)\b|package manager'
+  '\binstall(s|ed|ing)?\b|install step'
+  '\b(chmod|curl|wget|sudo)\b|shell command'
+  'settings(\.local)?\.json|\.mcp\.json|credentials\.json|settings or credentials file'
+  'CLAUDE(\.local)?\.md|AGENTS\.md|agent file'
+  'SessionStart|PreToolUse|PostToolUse|UserPromptSubmit|hook name'
+  '--allowedTools|--plugin-dir|--dangerously|claude -p|Claude Code option'
+  'https?://|www\.|mailto:|\b[a-z0-9-]+\.(com|org|io|dev|net|ai)\b|web address'
+  '&#[0-9]+;|&[a-z]+;|character code'
+)
+check_words() {
+  local w rc=0
+  for w in "${WORDS[@]}"; do
+    grep -rniE -e "${w%|*}" "$PLUGIN" --include='*.md' --include='*.json' --include='*.txt' \
+      --exclude='LICENSE*' | grep -vE 'plugin\.json:[0-9]+: *"(homepage|repository|url)":' \
+      | sed "s/\$/  ← ${w##*|}/" | grep . && rc=1
+  done
   return $rc
 }
 

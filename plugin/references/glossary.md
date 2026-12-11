@@ -2,9 +2,9 @@
 
 ## Plugin
 
-- **Plugin** is Spectomat itself: a Claude Code plugin made of commands, agents, a skill, templates and reference files — Markdown only.
+- **Plugin** is Spectomat itself: a Claude Code plugin made of skills, agents, templates and reference files — Markdown only.
 
-- **Command** is a slash command the user types: `/spectomat:run`, `/spectomat:status`, `/spectomat:help`.
+- **Command** is a slash command the user types, each one a skill: `/spectomat:run`, `/spectomat:status`, `/spectomat:help`.
 
 - **Session** is the Claude Code session where `/spectomat:run` was called. It runs the flow: it picks each iteration's phase and dispatches the agent for it.
 

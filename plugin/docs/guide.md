@@ -10,47 +10,6 @@
 
 Press `Esc` to stop a running flow. The floor keeps every result, so `/spectomat:run` resumes where it stopped.
 
-## Install
-
-Requires `git` on PATH.
-
-```bash
-claude plugin marketplace add spectomat/spectomat
-claude plugin install spectomat@spectomat
-```
-
-## Permissions
-
-Spectomat pre-approves nothing beyond reading files. Claude Code asks before each command or edit a flow makes, and you approve each one as it comes up. Nothing more is needed.
-
-To get fewer prompts, you can allow the flow's own commands in your project's `.claude/settings.json`. Each rule names one command and, where it can, one path:
-
-```json
-{
-  "permissions": {
-    "allow": [
-      "Bash(git rev-parse *)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)",
-      "Bash(git add *)", "Bash(git commit *)", "Bash(git branch *)", "Bash(git checkout feat/*)",
-      "Bash(git stash *)", "Bash(git reset *)", "Bash(git rev-list *)",
-      "Bash(mkdir -p .wishlist .spectomat)", "Bash(mv .wishlist/*)", "Bash(mv .spectomat/*)", "Bash(rm .spectomat/*)",
-      "Bash(chmod +x .spectomat/gates.sh)", "Bash(./.spectomat/gates.sh)",
-      "Bash(date -u +%FT%RZ)", "Bash(echo *)",
-      "Edit(.spectomat/**)"
-    ]
-  }
-}
-```
-
-| Rule | Why the flow needs it |
-| --- | --- |
-| `git` subcommands | read the tree, commit each task on its `feat/<slug>` branch, set aside a failed task's files with `stash` and `reset` |
-| `mkdir`, `mv`, `rm` | create the floor, move each draft from `.wishlist/` into its slug, drop a task file a dead iteration left |
-| `chmod`, `./.spectomat/gates.sh` | make the gates script runnable, run it before each commit |
-| `date`, `echo` | stamp each log line, record the gates exit code |
-| `Edit(.spectomat/**)` | write specs, plans, task files and logs on the floor; it covers every file tool, and the redirect into the gates log |
-
-The list leaves out `git push`, `git clean` and any delete outside the floor. Your source files stay behind a prompt: the task worker asks before each code edit. You can allow them per folder, such as `"Edit(src/**)"`, and the commands your `gates.sh` and tests run, such as `"Bash(npm test)"`. A run in `claude -p` mode cannot answer a prompt, so there a missing rule blocks the slug. See [permission settings](https://code.claude.com/docs/en/permissions).
-
 ## The Floor
 
 ```text
@@ -91,7 +50,7 @@ Work in progress is finished before a new draft is read: `IMPLEMENT` outranks `P
 - **Feed it.** Drop a `.md` idea into `.wishlist/`. `run` moves each draft into its own `.spectomat/<slug>/draft.md`, leaving `.wishlist/` empty. A finished spec can go straight into `.spectomat/<slug>/spec.md`; the Flow then starts at planning it.
 - **Steer it.** Edit a spec or a plan between runs. Write your own rules in the `## Rules` section of `.spectomat/memory.md` — they win over the contract and every brief, and the Flow never edits them. Edit the rest of `memory.md` to correct what the Flow believes about the codebase.
 - **Read what it learned.** `memory.md` is the map, commands, patterns and traps every iteration reads before working and adds to before it ends — one copy, shared by every `feat/<slug>` branch. It is tracked, but the Flow never commits it: review `git diff .spectomat/memory.md` and commit what you keep.
-- **Gate it.** The gates are always `./.spectomat/gates.sh`, run once per task before its commit. The first `run` writes that script from your `package.json`: a `gates` script, if present, is the single gate; otherwise every `typecheck`, `lint` and `test` script found, one line each in that order. Nothing detected? You get the script anyway, with commented examples and an honest no-op. `set -e` stops at the first failure, so its exit code is the whole run's. An iteration may never weaken a gate to pass.
+- **Gate it.** The gates are always `.spectomat/gates.sh`, run once per task before its commit. The first `run` writes that script from the scripts of your package manifest: a `gates` script, if present, is the single gate; otherwise every `typecheck`, `lint` and `test` script found, one line each in that order. Nothing detected? You get the script anyway, with commented examples and an honest no-op. The script stops at the first failure, so its exit code is the whole run's. An iteration may never weaken a gate to pass.
 - **Merge it.** Each slug's code is committed on its own `feat/<slug>` branch, one `feat` commit per task. Merge the finished branches by hand.
 - **Keep the floor.** Specs, plans, ledgers and markers live in your working tree alone. ⚠️ A fresh clone does not have them and `git clean -fdx` deletes them: back `.spectomat/` up if you want them kept.
 - **Start clean.** `run` refuses while anything outside the floor, `memory.md` aside, is uncommitted. Commit or stash first.

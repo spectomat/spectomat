@@ -77,7 +77,7 @@ What the task agent must know and cannot read off this file or the code it names
 
 ### Step 2: Run test before Building
 
-— `npm test -- exact/path.test.js`, fails with "fn is not defined"
+— `<the project's test command> exact/path.test.js`, fails with "fn is not defined"
 
 ### Step 3: Building
 
@@ -87,4 +87,4 @@ What the task agent must know and cannot read off this file or the code it names
 
 ### Step 4: Run test after Building
 
-— `npm test -- exact/path.test.js`, the full suite stays green
+— `<the project's test command> exact/path.test.js`, the full suite stays green

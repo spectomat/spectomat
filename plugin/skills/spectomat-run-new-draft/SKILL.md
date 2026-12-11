@@ -35,7 +35,7 @@ progress (that's `spectomat:status`).
 
 5. **Confirm the file** to the user in one line (path only).
 
-6. **Run the flow** by invoking the `/spectomat:run` command.
+6. **Run the flow** by invoking the `spectomat:run` skill.
 
 ## RULES
 

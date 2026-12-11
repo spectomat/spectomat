@@ -69,13 +69,9 @@ Make each change the Step lists, with its snippet's content. Simplest code that 
 
 ### 2. Gates
 
-Run the whole script into the log; read the log in full:
+Run the gates script `.spectomat/gates.sh` from the repository root. Send its output and its errors to `<gates_log>`, then append the line `exit: <its exit code>` to that log. Read the log in full.
 
-```bash
-./.spectomat/gates.sh > <gates_log> 2>&1; echo "exit: $?" >> <gates_log>
-```
-
-- The script is the gates: never substitute a test file, a narrower npm script or your own command.
+- The script is the gates: never substitute a test file, a narrower package script or your own command.
 - Never weaken a gate: no `.skip`, no `any`, no suppression, no edit to `.spectomat/gates.sh`.
 - Check the log against `<plugin_root>/references/gates.md`. Red is debugging, not a retry: work it as that file directs, then rerun the same way.
 - Any edit after a run → run again. The log holds the last whole run, taken after the last edit.

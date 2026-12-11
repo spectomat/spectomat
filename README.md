@@ -28,7 +28,39 @@ claude plugin marketplace add spectomat/spectomat
 claude plugin install spectomat@spectomat
 ```
 
-> Requires `git` on PATH. Claude Code asks before each command the flow runs. To get fewer prompts, allow the specific commands listed in [Permissions](plugin/docs/guide.md#permissions).
+> Requires `git` on PATH. Claude Code asks before each command the flow runs. To get fewer prompts, allow the specific commands listed in [Permissions](#permissions).
+
+### Permissions
+
+Spectomat pre-approves nothing beyond reading files. Claude Code asks before each command or edit a flow makes, and you approve each one as it comes up. Nothing more is needed.
+
+To get fewer prompts, you can allow the flow's own commands in your project's `.claude/settings.json`. Each rule names one command and, where it can, one path:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(git rev-parse *)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)",
+      "Bash(git add *)", "Bash(git commit *)", "Bash(git branch *)", "Bash(git checkout feat/*)",
+      "Bash(git stash *)", "Bash(git reset *)", "Bash(git rev-list *)",
+      "Bash(mkdir -p .wishlist .spectomat)", "Bash(mv .wishlist/*)", "Bash(mv .spectomat/*)", "Bash(rm .spectomat/*)",
+      "Bash(chmod +x .spectomat/gates.sh)", "Bash(./.spectomat/gates.sh)",
+      "Bash(date -u +%FT%RZ)", "Bash(echo *)",
+      "Edit(.spectomat/**)"
+    ]
+  }
+}
+```
+
+| Rule | Why the flow needs it |
+| --- | --- |
+| `git` subcommands | read the tree, commit each task on its `feat/<slug>` branch, set aside a failed task's files with `stash` and `reset` |
+| `mkdir`, `mv`, `rm` | create the floor, move each draft from `.wishlist/` into its slug, drop a task file a dead iteration left |
+| `chmod`, `./.spectomat/gates.sh` | make the gates script runnable, run it before each commit |
+| `date`, `echo` | stamp each log line, record the gates exit code |
+| `Edit(.spectomat/**)` | write specs, plans, task files and logs on the floor; it covers every file tool, and the redirect into the gates log |
+
+The list leaves out `git push`, `git clean` and any delete outside the floor. Your source files stay behind a prompt: the task worker asks before each code edit. You can allow them per folder, such as `"Edit(src/**)"`, and the commands your `gates.sh` and tests run, such as `"Bash(npm test)"`. A run in `claude -p` mode cannot answer a prompt, so there a missing rule blocks the slug. See [permission settings](https://code.claude.com/docs/en/permissions).
 
 ### Usage
 
