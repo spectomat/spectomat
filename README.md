@@ -28,7 +28,7 @@ claude plugin marketplace add spectomat/spectomat
 claude plugin install spectomat@spectomat
 ```
 
-> Requires `git` on PATH. To run unattended, allow the flow's commands in your settings — see [Permissions](plugin/docs/guide.md#permissions).
+> Requires `git` on PATH. Claude Code asks before each command the flow runs. To get fewer prompts, allow the specific commands listed in [Permissions](plugin/docs/guide.md#permissions).
 
 ### Usage
 

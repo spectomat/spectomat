@@ -21,20 +21,35 @@ claude plugin install spectomat@spectomat
 
 ## Permissions
 
-Spectomat pre-approves nothing beyond reading files, so Claude Code asks before each command a flow runs. To let it run unattended, allow these in your project's `.claude/settings.json`, plus the commands your `gates.sh` and your tests run:
+Spectomat pre-approves nothing beyond reading files. Claude Code asks before each command or edit a flow makes, and you approve each one as it comes up. Nothing more is needed.
+
+To get fewer prompts, you can allow the flow's own commands in your project's `.claude/settings.json`. Each rule names one command and, where it can, one path:
 
 ```json
 {
   "permissions": {
     "allow": [
-      "Bash(git *)", "Bash(mkdir *)", "Bash(mv *)", "Bash(rm *)", "Bash(chmod *)",
-      "Bash(date *)", "Bash(echo *)", "Bash(./.spectomat/gates.sh)", "Edit(**)", "Write"
+      "Bash(git rev-parse *)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)",
+      "Bash(git add *)", "Bash(git commit *)", "Bash(git branch *)", "Bash(git checkout feat/*)",
+      "Bash(git stash *)", "Bash(git reset *)", "Bash(git rev-list *)",
+      "Bash(mkdir -p .wishlist .spectomat)", "Bash(mv .wishlist/*)", "Bash(mv .spectomat/*)", "Bash(rm .spectomat/*)",
+      "Bash(chmod +x .spectomat/gates.sh)", "Bash(./.spectomat/gates.sh)",
+      "Bash(date -u +%FT%RZ)", "Bash(echo *)",
+      "Edit(.spectomat/**)"
     ]
   }
 }
 ```
 
-`Write` creates new files and `Edit(**)` changes them. Only the `Edit(**)` form, not a bare `Edit`, also covers a shell redirect into a file, such as the gates log. Without either, the slug is blocked. See [permission settings](https://code.claude.com/docs/en/permissions).
+| Rule | Why the flow needs it |
+| --- | --- |
+| `git` subcommands | read the tree, commit each task on its `feat/<slug>` branch, set aside a failed task's files with `stash` and `reset` |
+| `mkdir`, `mv`, `rm` | create the floor, move each draft from `.wishlist/` into its slug, drop a task file a dead iteration left |
+| `chmod`, `./.spectomat/gates.sh` | make the gates script runnable, run it before each commit |
+| `date`, `echo` | stamp each log line, record the gates exit code |
+| `Edit(.spectomat/**)` | write specs, plans, task files and logs on the floor; it covers every file tool, and the redirect into the gates log |
+
+The list leaves out `git push`, `git clean` and any delete outside the floor. Your source files stay behind a prompt: the task worker asks before each code edit. You can allow them per folder, such as `"Edit(src/**)"`, and the commands your `gates.sh` and tests run, such as `"Bash(npm test)"`. A run in `claude -p` mode cannot answer a prompt, so there a missing rule blocks the slug. See [permission settings](https://code.claude.com/docs/en/permissions).
 
 ## The Floor
 

@@ -44,12 +44,17 @@ What the checks cannot cover is the live runtime. **Exercise a real flow in a sc
 
 ```bash
 claude -p --plugin-dir <this repo>/plugin \
-  --allowedTools "Bash(git *)" "Bash(mkdir *)" "Bash(mv *)" "Bash(rm *)" "Bash(chmod *)" \
-  "Bash(date *)" "Bash(echo *)" "Bash(./.spectomat/gates.sh)" "Edit(**)" "Write" "Bash(npm *)" \
+  --allowedTools "Bash(git rev-parse *)" "Bash(git status *)" "Bash(git diff *)" "Bash(git log *)" \
+  "Bash(git add *)" "Bash(git commit *)" "Bash(git branch *)" "Bash(git checkout feat/*)" \
+  "Bash(git stash *)" "Bash(git reset *)" "Bash(git rev-list *)" \
+  "Bash(mkdir -p .wishlist .spectomat)" "Bash(mv .wishlist/*)" "Bash(mv .spectomat/*)" "Bash(rm .spectomat/*)" \
+  "Bash(chmod +x .spectomat/gates.sh)" "Bash(./.spectomat/gates.sh)" "Bash(date -u +%FT%RZ)" "Bash(echo *)" \
+  "Edit(.spectomat/**)" "Edit(src/**)" "Edit(test/**)" \
+  "Bash(npm test)" \
   -- "/spectomat:run 5"
 ```
 
-A headless run approves nothing by itself: pass the guide's *Permissions* allow list, plus the scratch repo's test commands, or every phase blocks. A change to a brief, the contract or that allow list is not verified until such a run reaches `DONE` — static gates cannot see a permission gap or a brief that contradicts the contract.
+A headless run approves nothing by itself: pass the guide's *Permissions* allow list, plus the scratch repo's source folders and test commands, or every phase blocks. A change to a brief, the contract or that allow list is not verified until such a run reaches `DONE` — static gates cannot see a permission gap or a brief that contradicts the contract.
 
 ## Testing the installed plugin
 
