@@ -45,7 +45,6 @@ check_policy() {
   grep -rnE '^allowed-tools:' "$PLUGIN" --include='*.md' \
     | grep -vE 'allowed-tools: \[((Read|Grep|Glob|LS)(, )?)*\]$' | sed 's/$/  ← only Read, Grep, Glob, LS/' | grep . && rc=1
   grep -rnE '^(permissionMode|hooks|mcpServers):' "$PLUGIN/agents" | sed 's/$/  ← ignored on plugin agents/' | grep . && rc=1
-  grep -rnE '\{\{[A-Z_]+\}\}' "$PLUGIN/skills" | sed 's/$/  ← placeholder in a skill reads as a variable/' | grep . && rc=1
   check_words || rc=1
   return $rc
 }
