@@ -64,6 +64,8 @@ WORDS=(
   '--allowedTools|--plugin-dir|--dangerously|claude -p|Claude Code option'
   'https?://|www\.|mailto:|\b[a-z0-9-]+\.(com|org|io|dev|net|ai)\b|web address'
   '&#[0-9]+;|&[a-z]+;|character code'
+  '\b(window|document|globalThis|location)\.[a-z]|code that looks like an address'
+  '\]\([^)]* [^)]*\)|\]\[[^]]*\]|^ *\[[^]]+\]: |link that is not a plain [text](target)'
 )
 check_words() {
   local w rc=0
