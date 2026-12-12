@@ -36,9 +36,9 @@ Component map, storage design, messaging, permissions, observability.
 
 Route tree, pages, actions with exact signatures and role checks, computations.
 
-## 8. Deployment
+## 8. Release
 
-Environments, stacks, hosting, seeding, cutover.
+Environments, stacks, hosting, seed data, cutover.
 
 ## 9. Acceptance Criteria
 
@@ -58,7 +58,7 @@ Every criterion has an id a test can name.
 
 ### 9.3 Non-functional
 
-Targets that need a running system are deploy-gated. Name the mechanism that will measure each one.
+Targets that need a running system are release-gated. Name the mechanism that will measure each one.
 
 ## 10. Decisions
 
@@ -81,9 +81,6 @@ Every external boundary is an interface with an in-memory fake. List them.
 ### 14.1 The gates
 
 Every command that must pass before a commit. These belong in `.spectomat/gates.sh`, which is what every phase runs; list here only what this spec adds to or changes about it.
-
-```text
-```
 
 ### 14.2 What the gates do not cover
 

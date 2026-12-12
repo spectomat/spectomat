@@ -22,7 +22,7 @@ Work from the root of the git repository. Each refusal is one line naming the ca
 2. Create `.wishlist/` and `.spectomat/`. Create `.spectomat/log.md` holding `# Spectomat factory log` when it is missing.
 3. Render each operator file only when it is missing — never overwrite one:
    - `.spectomat/.gitignore` — the code block of `<plugin_root>/templates/gitignore.md`.
-   - `.spectomat/memory.md` — `<plugin_root>/templates/memory.md`, with `{{REPO}}` replaced by the repository root path.
+   - `.spectomat/memory.md` — `<plugin_root>/templates/memory.md`, with the repository placeholder in its title replaced by the repository root path.
    - `.spectomat/gates.sh` — the script `<plugin_root>/templates/gates.md` describes. Then make it executable.
 4. Run the gates script `.spectomat/gates.sh`. A non-zero exit → refuse: "the project's gates fail; fix them first".
 5. Move each `.wishlist/<slug>.md` to `.spectomat/<slug>/draft.md`. A `.spectomat/<slug>/` that already exists → refuse, naming it.
